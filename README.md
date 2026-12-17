@@ -3,6 +3,8 @@
 **Versions follow Capacitor's major version**: 9.x is for Capacitor 9, 8.x for Capacitor 8. Capacitor 8 is no
 longer supported: `v8.0.0` is its last build (the code of the former 0.7.0, branch `capacitor-8`, frozen); a
 Capacitor 8 app pins `#v8.0.0`. Older `v0.x` tags stay as they are, for hosts that pin them.
+**Do not use `v9.0.0`**: it was cut from the old 0.2.1 line and lacks everything from 0.3.0 on; `v9.0.1` is the first
+Capacitor 9 release of the current code.
 
 Requirements (Capacitor 9): Node 24+, Xcode 27+, iOS 17+ (the scanner itself needs iOS 26), Android minSdk 26,
 compileSdk 37, AGP 9.4+ / Gradle 9.8+ (the host's own, as Capacitor 9 sets them).
@@ -20,7 +22,7 @@ reject with `UNAVAILABLE`.
 ## Install
 
 ```sh
-npm install github:troysandal/timecard-scanner#v9.0.0   # npm name: timecard-scanner
+npm install github:troysandal/timecard-scanner#v9.0.1   # npm name: timecard-scanner
 # or a checkout / git submodule: npm install ./path/to/timecard-scanner
 npx cap sync ios
 ```
@@ -133,7 +135,7 @@ release) beside `photoAvailable`.
   flagged cells per card that were in fact right. A written dot (`9.26`) is read as `:`.
   `warnings` names the row, column and reason.
 - **Tried so far** only on an emulator: all three methods and the `CANCELLED`, `NO_TABLE`
-  and `INVALID_ARGUMENT` rejections work in a Capacitor 8 app (before 9.0.0); `scanImage` takes about 1.1 s
+  and `INVALID_ARGUMENT` rejections work in a Capacitor 8 app (before 9.0.1); `scanImage` takes about 1.1 s
   per card there. Out-of-focus captures read badly (and come back with every row flagged).
 - **Unproven:** a real phone (speed, the document scanner's output, focus), pencil, glare,
   other writers. The numbers come from the cards the reader

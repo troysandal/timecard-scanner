@@ -4,7 +4,7 @@ Photograph a paper enduro time card and get its checkpoint table back as
 `rows` of three strings. Offline, on device:
 
 - **iOS 26+**: Apple's document table detector.
-- **Android** (min SDK 24): our own reader (a small digit model plus bundled ML Kit text
+- **Android** (min SDK 26): our own reader (a small digit model plus bundled ML Kit text
   recognition). **Not yet tried on a real phone**; see "Android" below.
 
 On older iOS and on the web, `isAvailable()` is `false` and the other methods
@@ -13,10 +13,14 @@ reject with `UNAVAILABLE`.
 ## Install
 
 ```sh
-npm install github:troysandal/timecard-scanner   # npm name: timecard-scanner
+npm install "github:troysandal/timecard-scanner#semver:^9"   # npm name: timecard-scanner
 # or a checkout / git submodule: npm install ./path/to/timecard-scanner
 npx cap sync ios
 ```
+
+The major version follows Capacitor's: **9.x needs Capacitor 9**. Capacitor 8 is no longer
+supported; an app still on Capacitor 8 should pin the last release for it, `#v0.2.1`. Always
+pin a version: a bare `github:troysandal/timecard-scanner` follows the tip of `main`.
 
 Add to the host app's `Info.plist`:
 
@@ -25,7 +29,7 @@ Add to the host app's `Info.plist`:
 <string>Photograph your time card to read its times.</string>
 ```
 
-The plugin compiles for the host's iOS 15 target; the scanner itself is behind
+The plugin compiles for the host's iOS 16 target; the scanner itself is behind
 `#available(iOS 26)`.
 
 For Android: `npx cap sync android`. Nothing to add to the manifest. The app grows by
@@ -84,9 +88,9 @@ In the scanner choose **Manual** shutter, then Save. Hold the phone about
   left 2 wrong cells unflagged (344 of 358 written cells were read correctly), with about 2
   flagged cells per card that were in fact right. A written dot (`9.26`) is read as `:`.
   `warnings` names the row, column and reason.
-- **Tried so far** only on an emulator: all three methods and the `CANCELLED`, `NO_TABLE`
-  and `INVALID_ARGUMENT` rejections work in a Capacitor 8 app; `scanImage` takes about 1.1 s
-  per card there. Out-of-focus captures read badly (and come back with every row flagged).
+- **Tried so far** only on an emulator: `isAvailable`, `scanImage`, `captureCard` and the `CANCELLED`
+  and `NO_TABLE` rejections work in a Capacitor 9 app, including a minified release build (R8). On Capacitor 8,
+  `INVALID_ARGUMENT` was checked as well. `scanImage` takes about 1.1 s per card there. Out-of-focus captures read badly (and come back with every row flagged).
 - **Unproven:** a real phone (speed, the document scanner's output, focus), pencil, glare,
   other writers. The numbers come from the cards the reader
   was developed on.

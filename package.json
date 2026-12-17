@@ -1,6 +1,6 @@
 {
   "name": "timecard-scanner",
-  "version": "9.0.1",
+  "version": "9.0.2",
   "description": "Capacitor plugin (TimeCardScanner): photograph an enduro time card and read its table, offline, on iOS 26+ and Android.",
   "main": "dist/esm/index.js",
   "module": "dist/esm/index.js",
@@ -12,6 +12,7 @@
     "ios/Core/Sources",
     "Package.swift",
     "android/build.gradle",
+    "android/consumer-rules.pro",
     "android/src/main",
     "android/core/src/main"
   ],

@@ -137,6 +137,15 @@ release) beside `photoAvailable`.
 - **Tried so far** only on an emulator: all three methods and the `CANCELLED`, `NO_TABLE`
   and `INVALID_ARGUMENT` rejections work in a Capacitor 8 app (before 9.0.1); `scanImage` takes about 1.1 s
   per card there. Out-of-focus captures read badly (and come back with every row flagged).
+- **Release builds and crash reports.** The plugin ships consumer R8 rules (`android/consumer-rules.pro`,
+  applied automatically): they keep file names and line numbers in stack traces, so Play Console shows
+  `Class.method(File.kt:123)` for the plugin's frames (the R8 `mapping.txt` goes up with the AAB by itself),
+  and they keep ML Kit's `ComponentRegistrar` classes, so the host no longer needs its own rule for that.
+  Native frames cannot be symbolized: the plugin's only native code is ML Kit's
+  `libmlkit_google_ocr_pipeline.so`, which Google ships stripped (dynamic symbols only, no `.symtab`), so
+  `ndk { debugSymbolLevel ... }` has nothing to extract from it (checked with `SYMBOL_TABLE`: no `.sym` file in
+  the AAB). Play's "no native debug symbols" notice can be ignored for this library; a native crash there is
+  Google's code, reported through ML Kit.
 - **Unproven:** a real phone (speed, the document scanner's output, focus), pencil, glare,
   other writers. The numbers come from the cards the reader
   was developed on.

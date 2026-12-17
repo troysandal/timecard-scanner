@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`timecard-scanner` is a Capacitor 8 plugin (version 8.x; versions follow Capacitor's major, 9.x is for Capacitor 9; plugin id `TimeCardScanner`) that photographs a paper enduro time card and returns its checkpoint table as `rows` of three strings (`c1`,`c2`,`c3`, plus `flagged`). Offline, on device. It is a self-contained repo: nothing outside it is needed to build or test.
+`timecard-scanner` is a Capacitor 9 plugin (version 9.x; versions follow Capacitor's major: 8.x = Capacitor 8, frozen at `v8.0.0` / branch `capacitor-8`, no longer supported; plugin id `TimeCardScanner`) that photographs a paper enduro time card and returns its checkpoint table as `rows` of three strings (`c1`,`c2`,`c3`, plus `flagged`). Offline, on device. It is a self-contained repo: nothing outside it is needed to build or test.
 
 The research/evaluation side (card corpus with rider data, Mac scoring CLI, test-bench apps, digit-model training) lives in a separate private repo, `timecard-scanner-bench`, which consumes this repo as a git submodule at `plugin/`. Reader changes are made here and gated there by corpus score (the Android reader must still score 345/358 handwritten cells via `./gradlew :eval:run --args="corpus scan ocr"` in the bench's `android/`). No corpus images are in this repo.
 
@@ -48,7 +48,7 @@ Contract to preserve: cells contain only `0-9` and `:` (colons are meaningful, n
 
 ## Gradle versions
 
-The wrapper here is **Gradle 8.14.3 with AGP 8.13.0**, because AGP 8.13 breaks on Gradle 9.6. This only affects standalone builds from this repo. A host app ignores this folder's wrapper, `settings.gradle` and `gradle.properties` and supplies its own; since 2026-11-19 the bench and the host app use Gradle 8.14.3 / AGP 8.13.0 too (matching Capacitor 8.6.0), built with Temurin 21 (Gradle 8.14.3 cannot run on Java 25). `build.gradle` still carries its AGP 9 guards (the `kotlin` vs `java` source-set check and the conditional `kotlin-android` apply) for the day the plugin, bench and host move to AGP 9 together (when Play requires targetSdk 37 and Capacitor moves); nothing builds them now. After touching `android/build.gradle`, build it in the bench (`cd android && ./gradlew :core:test :timecard-scanner:assembleDebug` there) and run `npm run verify:android` here.
+The wrapper here is **Gradle 9.8.2 with AGP 9.4.1**, matching Capacitor 9.2 and `@capacitor/filesystem` 9. AGP 9 compiles Kotlin itself (built-in Kotlin): `build.gradle` applies no `kotlin-android` plugin and has no `kotlin_version`; Kotlin sources are added with `kotlin.srcDirs`. compileSdk 37, minSdk 26, no `targetSdkVersion` in the library, Java 21 (Temurin 21; `JAVA_HOME` pinned). A host app ignores this folder's wrapper, `settings.gradle` and `gradle.properties` and supplies its own. After touching `android/build.gradle`, build it in the bench (`cd android && ./gradlew :core:test :timecard-scanner:assembleDebug` there) and run `npm run verify:android` here.
 
 ## Conventions
 

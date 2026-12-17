@@ -156,7 +156,7 @@ public class TimeCardScannerPlugin: CAPPlugin, CAPBridgedPlugin {
                 return call.reject("`region` must be {x, y, width, height}, fractions of the photo inside 0...1, each side at least 0.05.", ErrorCode.invalidArgument)
             }
             region = parsed
-        } else if call.hasOption("region") {
+        } else if call.options["region"] != nil {
             return call.reject("`region` must be an object {x, y, width, height}.", ErrorCode.invalidArgument)
         }
         Task { await self.scan(image, savedAt: url, extraWarnings: [], region: region, call: call) }

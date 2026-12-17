@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "TimecardScanner", targets: ["TimeCardScannerPlugin"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0"),
+        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0"),
         // The S1 scanning core, a separate package so the Mac tools can use it without Capacitor.
         .package(name: "TimeCardScannerCore", path: "ios/Core"),
     ],
@@ -19,8 +19,7 @@ let package = Package(
         .target(
             name: "TimeCardScannerPlugin",
             dependencies: [
-                .product(name: "Capacitor", package: "capacitor-swift-pm"),
-                .product(name: "Cordova", package: "capacitor-swift-pm"),
+                .product(name: "Capacitor", package: "capacitor"),
                 .product(name: "TimeCardScannerCore", package: "TimeCardScannerCore"),
             ],
             path: "ios/Sources/TimeCardScannerPlugin"

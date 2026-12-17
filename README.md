@@ -1,5 +1,9 @@
 # TimeCardScanner (Capacitor plugin)
 
+**Versions follow Capacitor's major version**: 9.x is for Capacitor 9, 8.x for Capacitor 8. Capacitor 8 is no
+longer supported: `v8.0.0` is its last build (the code of the former 0.7.0, branch `capacitor-8`, frozen). Older
+`v0.x` tags stay as they are, for hosts that pin them.
+
 Photograph a paper enduro time card and get its checkpoint table back as
 `rows` of three strings. Offline, on device:
 
@@ -13,10 +17,13 @@ reject with `UNAVAILABLE`.
 ## Install
 
 ```sh
-npm install github:troysandal/timecard-scanner   # npm name: timecard-scanner
+npm install github:troysandal/timecard-scanner#v8.0.0   # npm name: timecard-scanner
 # or a checkout / git submodule: npm install ./path/to/timecard-scanner
 npx cap sync ios
 ```
+
+If your project sets npm's `strict-allow-scripts`, approve the plugin's `prepare` script (it builds `dist/`; the
+approval is keyed by commit, so each new tag needs a new one): `npm install-scripts approve timecard-scanner`.
 
 Add to the host app's `Info.plist`:
 
